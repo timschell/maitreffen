@@ -36,18 +36,18 @@ Interaktive Zimmerbelegung für das Maitreffen der Brettspielfamilie im Evangeli
 
 1. Git Repository pushen
 2. In Dokploy als "Application" hinzufügen (Dockerfile)
-3. Environment Variable `DATABASE_URL` setzen:
-   ```
-   postgresql://brettspielfamilie:1qay2wsx3edc@brettspielfamilie-maitreffendb-epibyx:5432/maitreffen-db
-   ```
+3. Environment Variables setzen (ohne sie startet die App nicht):
+   - `DATABASE_URL` – interne Verbindungs-URL der Datenbank
+   - `ADMIN_PASSWORD` – Notfall-Passwort für `/admin.html`
 4. Domain: `maitreffen.brettspielfamilie.de`
 5. Port: `3000`
+6. Kein Auto-Deploy: nach jedem Push auf `main` in Dokploy von Hand auf „Deploy“ klicken
 
 ## Lokale Entwicklung
 
 ```bash
 npm install
-DATABASE_URL="postgresql://..." npm start
+DATABASE_URL="postgresql://BENUTZER:PASSWORT@localhost:5432/DATENBANK" ADMIN_PASSWORD="frei-waehlbar" npm start
 ```
 
 ## Haus-Info

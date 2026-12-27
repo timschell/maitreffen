@@ -6,6 +6,13 @@ const fs = require('fs');
 const fetch = require('node-fetch');
 const cookieParser = require('cookie-parser');
 
+// Zugangsdaten kommen ausschließlich aus der Umgebung (Dokploy) – keine Standardwerte im Code.
+const missingEnv = ['DATABASE_URL', 'ADMIN_PASSWORD'].filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  console.error(`❌ Start abgebrochen: Umgebungsvariable fehlt: ${missingEnv.join(', ')} (in Dokploy unter „Environment“ setzen).`);
+  process.exit(1);
+}
+
 // BGG API Token (Non-Commercial License)
 const BGG_API_TOKEN = process.env.BGG_API_TOKEN || '';
 
@@ -48,7 +55,7 @@ const PORT = process.env.PORT || 3000;
 
 // PostgreSQL Connection
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL || 'postgresql://brettspielfamilie:1qay2wsx3edc@brettspielfamilie-maitreffendb-epibyx:5432/maitreffen-db',
+  connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false
 });
 
@@ -925,7 +932,7 @@ app.get('/api/events', async (req, res) => {
 // ==================== ADMIN API ====================
 
 // Admin-Passwort (Notfall-Fallback)
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'brettspielfamilie2026';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 // Neue Login-App (Better Auth, Magic-Link). Die Treffen-App teilt sich deren
 // Session über das domainweite *.brettspielfamilie.de-Cookie und validiert es

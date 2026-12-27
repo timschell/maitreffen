@@ -27,9 +27,9 @@ werden von der Prüfung ignoriert.
 
 ## Deployment
 
-Diese App deployt **nicht** automatisch: nach dem Push in **Dokploy manuell neu
-deployen**. Die Astro-Seite deployt dagegen automatisch – nach einer Änderung an beiden
-Repos also daran denken, sonst ist nur die halbe Seite aktuell.
+**Keine App deployt automatisch** – weder diese noch die Astro-Seite. Nach dem Push auf
+`main` in Dokploy bei der jeweiligen App von Hand auf „Deploy“ klicken; nach einer Änderung
+an beiden Repos also zweimal, sonst ist nur die halbe Seite aktuell.
 
 Das Event-Routing über Subdomains (`{slug}.brettspielfamilie.de`) läuft in `server.js`
 per Host-Auswertung – beim Anfassen von Header/Footer nicht verändern.

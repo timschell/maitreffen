@@ -11,8 +11,15 @@
 
 const { Pool } = require('pg');
 
+// Zugangsdaten kommen ausschließlich aus der Umgebung (Dokploy) – keine Standardwerte im Code.
+const missingEnv = ['DATABASE_URL'].filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  console.error(`❌ Migration abgebrochen: Umgebungsvariable fehlt: ${missingEnv.join(', ')} (in Dokploy unter „Environment“ setzen).`);
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL || 'postgresql://brettspielfamilie:1qay2wsx3edc@brettspielfamilie-maitreffendb-epibyx:5432/maitreffen-db',
+  connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false
 });
 
